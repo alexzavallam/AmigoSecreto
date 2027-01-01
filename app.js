@@ -16,9 +16,8 @@ function agregarAmigo() {
         return;
     }
 
-    const existe = listaDeNombre.some(
-        (amigo) => amigo.toLocaleLowerCase() === nombre.toLocaleLowerCase()
-    );
+    const claveNombre = (valor) => valor.normalize("NFC").toLocaleLowerCase();
+    const existe = listaDeNombre.some((amigo) => claveNombre(amigo) === claveNombre(nombre));
 
     if (existe) {
         alert("Ese nombre ya está en la lista.");
@@ -29,7 +28,7 @@ function agregarAmigo() {
     listaDeNombre.push(nombre);
     limpiarCaja();
     listaDeAmigos();
-    document.querySelector("#resultado").textContent = "";
+    document.querySelector("#resultado").replaceChildren();
 }
 
 function listaDeAmigos() {
@@ -52,5 +51,7 @@ function sortearAmigo() {
 
     const indiceSorteado = Math.floor(Math.random() * listaDeNombre.length);
     const resultado = document.querySelector("#resultado");
-    resultado.textContent = `El amigo secreto es: ${listaDeNombre[indiceSorteado]}`;
+    const item = document.createElement("li");
+    item.textContent = `El amigo secreto es: ${listaDeNombre[indiceSorteado]}`;
+    resultado.replaceChildren(item);
 }
