@@ -1,11 +1,31 @@
 # Amigo Secreto
-Este es el Juego del Amigo Secreto
 
-Prueba cual es tu amigo que juega a tu lado en cualquier situación.
+A small browser-based app to register a list of participants and randomly draw one name.
 
-Como jugar?
-Debes ingresar una lista de amigos y podras saber quien es el que te acompaña a todas tus locuras sin pensar la situación.
+## Features
 
-Quieres probar???
+- Add participant names.
+- Trim accidental whitespace.
+- Prevent empty and duplicate names (case-insensitive).
+- Display the participant list.
+- Randomly select one participant.
+- Render user-provided names as text rather than HTML.
 
-Vamos!!!! Veamos quien se anima a tus locuras!!!!
+## Run locally
+
+Open `index.html` in a modern browser. No build step or package installation is required.
+
+## Project files
+
+- `index.html` — application structure
+- `style.css` — visual styles
+- `app.js` — participant list and draw logic
+- `assets/` — interface images
+
+## Limitations
+
+This is a simple single-browser draw: it does not persist participants between page reloads and does not prevent the same person from being drawn in separate sessions.
+
+## Author
+
+Alex Zavalla — https://github.com/alexzavallam
